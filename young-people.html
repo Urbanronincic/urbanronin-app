@@ -7,14 +7,16 @@
 <meta name="description" content="What Urban Ronin Cali is, what happens and how to join.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/img/emblem.png">
+<script>document.documentElement.className += " js";</script>
 </head>
 <body class="cali">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html">Urban <span>Ronin</span> <span>Cali</span></a>
+    <a class="brand" href="index.html"><img class="emblem" src="assets/img/emblem.png" alt=""><img class="wordmark" src="assets/img/wordmark.png" alt="Urban Ronin"><span class="sub-brand">Cali</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="index.html">Home</a>
@@ -31,10 +33,10 @@
   <div class="wrap">
     <p class="eyebrow">For young people and families</p>
     <h1>What is Urban Ronin Cali?</h1>
-    <p class="sub">It is a free evening group for young people in Years 7 to 11. Once a week for 12 weeks, you work out, talk in a small group and learn calisthenics: bodyweight moves like push-ups, pull-ups and holds.</p>
+    <p class="sub">It is an evening group for young people in Years 7 to 11. Once a week for 12 weeks, you work out, talk in a small group and learn calisthenics: bodyweight moves like push-ups, pull-ups and holds.</p>
   </div>
 </section>
-<section>
+<section class="light">
   <div class="wrap">
     <details open><summary>What happens?</summary><p>You warm up, then talk in a group of six about things that matter, like stress, anger, friendships and staying safe. Then you train your skills. You help choose what the group talks about.</p></details>
     <details><summary>Who will be there?</summary><p>The same small team every week, including a psychologist and a coach. All of them are checked and trained to keep you safe.</p></details>
@@ -53,10 +55,11 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
+    <div class="foot-brand"><img class="emblem" src="assets/img/emblem.png" alt=""><img class="wordmark" src="assets/img/wordmark.png" alt="Urban Ronin CIC"></div>
     <p class="sign">Strong bodies. Steady minds.</p>
-    <p>Urban Ronin CIC. Community interest company registered in England and Wales, company no. [company number]. Registered with the Information Commissioner's Office, no. C1918828.</p>
+    <p>Urban Ronin CIC. Community interest company registered in England and Wales, company no. 16942528. Registered with the Information Commissioner's Office, no. C1918828.</p>
     <p><a href="mailto:info@urbanronin.co.uk">info@urbanronin.co.uk</a> · Leicester and Leicestershire</p>
-    <div class="links"><a href="about.html#safeguarding">Safeguarding</a><a href="privacy.html">Privacy notice</a><a href="contact.html">Contact</a></div>
+    <div class="links"><a href="about.html#safeguarding">Safeguarding</a><a href="privacy.html">Privacy notice</a><a href="contact.html">Contact</a><a href="jobs.html">Jobs</a></div>
   </div>
 </footer>
 <script>
@@ -64,6 +67,18 @@ document.querySelector('.menu-toggle').addEventListener('click', function () {
   var n = document.getElementById('nav'); var o = n.classList.toggle('open');
   this.setAttribute('aria-expanded', o ? 'true' : 'false');
 });
+(function () {
+  var els = document.querySelectorAll('main section:not(.hero) .wrap > *, main .card');
+  if (!('IntersectionObserver' in window)) return;
+  els.forEach(function (el) {
+    el.classList.add('reveal');
+    if (el.classList.contains('card')) { var i = Array.prototype.indexOf.call(el.parentNode.children, el); if (i > 0) el.classList.add('d' + Math.min(i, 3)); }
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
 </script>
 </body>
 </html>

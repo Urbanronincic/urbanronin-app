@@ -7,14 +7,16 @@
 <meta name="description" content="How to refer a young person in Years 7 to 11 in Leicester to Urban Ronin Cali.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/img/emblem.png">
+<script>document.documentElement.className += " js";</script>
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html">Urban <span>Ronin</span></a>
+    <a class="brand" href="index.html"><img class="emblem" src="assets/img/emblem.png" alt=""><img class="wordmark" src="assets/img/wordmark.png" alt="Urban Ronin"></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="index.html">Home</a>
@@ -34,7 +36,7 @@
     <p class="sub">Referrals come mainly from youth justice prevention and early intervention, and are also open to schools, early help, the virtual school and alternative provision.</p>
   </div>
 </section>
-<section>
+<section class="light">
   <div class="wrap prose">
     <h2>Who can be referred</h2>
     <p>Young people in Years 7 to 11, living or educated in Leicester, with at least one of these:</p>
@@ -56,7 +58,7 @@
     <p>Urban Ronin Cali is not suitable where a young person is subject to a statutory court order, needs a specialist response to acute risk first, faces unmanaged criminal exploitation that group attendance could make worse, or has needs that cannot be met safely in a group. If you are unsure, ask us. We would rather talk it through.</p>
   </div>
 </section>
-<section>
+<section class="light">
   <div class="wrap prose">
     <h2>How to refer</h2>
     <p>Email <a href="mailto:info@urbanronin.co.uk?subject=Referral">info@urbanronin.co.uk</a> with "Referral" in the subject line. Please do not include the young person's name or details in the first email: we will send you a short referral form and agree a secure way to share it.</p>
@@ -73,10 +75,11 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
+    <div class="foot-brand"><img class="emblem" src="assets/img/emblem.png" alt=""><img class="wordmark" src="assets/img/wordmark.png" alt="Urban Ronin CIC"></div>
     <p class="sign">Strong bodies. Steady minds.</p>
-    <p>Urban Ronin CIC. Community interest company registered in England and Wales, company no. [company number]. Registered with the Information Commissioner's Office, no. C1918828.</p>
+    <p>Urban Ronin CIC. Community interest company registered in England and Wales, company no. 16942528. Registered with the Information Commissioner's Office, no. C1918828.</p>
     <p><a href="mailto:info@urbanronin.co.uk">info@urbanronin.co.uk</a> · Leicester and Leicestershire</p>
-    <div class="links"><a href="about.html#safeguarding">Safeguarding</a><a href="privacy.html">Privacy notice</a><a href="contact.html">Contact</a></div>
+    <div class="links"><a href="about.html#safeguarding">Safeguarding</a><a href="privacy.html">Privacy notice</a><a href="contact.html">Contact</a><a href="jobs.html">Jobs</a></div>
   </div>
 </footer>
 <script>
@@ -84,6 +87,18 @@ document.querySelector('.menu-toggle').addEventListener('click', function () {
   var n = document.getElementById('nav'); var o = n.classList.toggle('open');
   this.setAttribute('aria-expanded', o ? 'true' : 'false');
 });
+(function () {
+  var els = document.querySelectorAll('main section:not(.hero) .wrap > *, main .card');
+  if (!('IntersectionObserver' in window)) return;
+  els.forEach(function (el) {
+    el.classList.add('reveal');
+    if (el.classList.contains('card')) { var i = Array.prototype.indexOf.call(el.parentNode.children, el); if (i > 0) el.classList.add('d' + Math.min(i, 3)); }
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
 </script>
 </body>
 </html>

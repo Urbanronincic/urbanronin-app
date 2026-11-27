@@ -7,14 +7,16 @@
 <meta name="description" content="Get in touch with Urban Ronin CIC.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/img/emblem.png">
+<script>document.documentElement.className += " js";</script>
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html">Urban <span>Ronin</span></a>
+    <a class="brand" href="index.html"><img class="emblem" src="assets/img/emblem.png" alt=""><img class="wordmark" src="assets/img/wordmark.png" alt="Urban Ronin"></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="index.html">Home</a>
@@ -34,21 +36,22 @@
     <p class="sub">Email <a href="mailto:info@urbanronin.co.uk" style="color:inherit">info@urbanronin.co.uk</a>. We aim to reply within five working days. Based in Leicester and Leicestershire.</p>
   </div>
 </section>
-<section>
+<section class="light">
   <div class="wrap prose">
     <h2>Referrers, schools and funders</h2>
     <p>If you want to refer a young person, see <a href="refer.html">how to refer</a>. If you commission or fund services for young people and want to work with us, email us and we will set up a call.</p>
     <h2 style="margin-top:40px">If a young person is at risk</h2>
-    <p>If a young person is in immediate danger, call 999. If you have a safeguarding concern about a child in Leicester, contact Leicester City Council's children's services: [phone number].</p>
+    <p>If a young person is in immediate danger, call 999. If you have a safeguarding concern about a child in Leicester, contact Leicester City Council's Duty and Advice Service on <a href="tel:01164541004">0116 454 1004</a> (24 hours). For a child in Leicestershire, call the county's First Response Children's Duty team on <a href="tel:01163050005">0116 305 0005</a> (24 hours).</p>
   </div>
 </section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
+    <div class="foot-brand"><img class="emblem" src="assets/img/emblem.png" alt=""><img class="wordmark" src="assets/img/wordmark.png" alt="Urban Ronin CIC"></div>
     <p class="sign">Strong bodies. Steady minds.</p>
-    <p>Urban Ronin CIC. Community interest company registered in England and Wales, company no. [company number]. Registered with the Information Commissioner's Office, no. C1918828.</p>
+    <p>Urban Ronin CIC. Community interest company registered in England and Wales, company no. 16942528. Registered with the Information Commissioner's Office, no. C1918828.</p>
     <p><a href="mailto:info@urbanronin.co.uk">info@urbanronin.co.uk</a> · Leicester and Leicestershire</p>
-    <div class="links"><a href="about.html#safeguarding">Safeguarding</a><a href="privacy.html">Privacy notice</a><a href="contact.html">Contact</a></div>
+    <div class="links"><a href="about.html#safeguarding">Safeguarding</a><a href="privacy.html">Privacy notice</a><a href="contact.html">Contact</a><a href="jobs.html">Jobs</a></div>
   </div>
 </footer>
 <script>
@@ -56,6 +59,18 @@ document.querySelector('.menu-toggle').addEventListener('click', function () {
   var n = document.getElementById('nav'); var o = n.classList.toggle('open');
   this.setAttribute('aria-expanded', o ? 'true' : 'false');
 });
+(function () {
+  var els = document.querySelectorAll('main section:not(.hero) .wrap > *, main .card');
+  if (!('IntersectionObserver' in window)) return;
+  els.forEach(function (el) {
+    el.classList.add('reveal');
+    if (el.classList.contains('card')) { var i = Array.prototype.indexOf.call(el.parentNode.children, el); if (i > 0) el.classList.add('d' + Math.min(i, 3)); }
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
 </script>
 </body>
 </html>
