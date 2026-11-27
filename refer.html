@@ -10,7 +10,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
-<link rel="icon" href="assets/img/emblem.png">
+<link rel="icon" href="assets/img/emblem-sm.png">
+<link rel="apple-touch-icon" href="assets/img/emblem-sm.png">
+<link rel="canonical" href="https://urbanronin.co.uk/refer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Urban Ronin CIC">
+<meta property="og:title" content="Refer a young person: Urban Ronin CIC">
+<meta property="og:description" content="How to refer a young person in Years 7 to 11 in Leicester to Urban Ronin Cali.">
+<meta property="og:url" content="https://urbanronin.co.uk/refer.html">
+<meta property="og:image" content="https://urbanronin.co.uk/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className += " js";</script>
 </head>
 <body class="">
@@ -87,9 +96,10 @@
 (function () {
   var t = document.querySelector('.menu-toggle'), n = document.getElementById('nav');
   function set(o) { n.classList.toggle('open', o); document.body.classList.toggle('menu-open', o); t.setAttribute('aria-expanded', o ? 'true' : 'false'); t.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
-  t.addEventListener('click', function () { set(!n.classList.contains('open')); });
+  t.addEventListener('click', function () { var o = !n.classList.contains('open'); set(o); if (o) { var a = n.querySelector('a'); if (a) a.focus({ preventScroll: true }); } });
   n.addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); t.focus(); } });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1100 && n.classList.contains('open')) set(false); });
 })();
 (function () {
   var els = document.querySelectorAll('main section:not(.hero) .wrap > *, main .card');

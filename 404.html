@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070707">
+<title>Page not found: Urban Ronin CIC</title>
+<meta name="description" content="This page could not be found.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/img/emblem-sm.png">
+<link rel="apple-touch-icon" href="assets/img/emblem-sm.png">
+<link rel="canonical" href="https://urbanronin.co.uk/404.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Urban Ronin CIC">
+<meta property="og:title" content="Page not found: Urban Ronin CIC">
+<meta property="og:description" content="This page could not be found.">
+<meta property="og:url" content="https://urbanronin.co.uk/404.html">
+<meta property="og:image" content="https://urbanronin.co.uk/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img class="emblem" src="assets/img/emblem-sm.png" width="44" height="44" alt=""><img class="wordmark" src="assets/img/wordmark.png" width="194" height="30" alt="Urban Ronin"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="mt-label">Menu</span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+<a href="cali.html">Urban Ronin Cali</a>
+<a href="young-people.html">Young people and families</a>
+<a href="about.html">About us</a>
+<a href="contact.html">Contact</a>
+      <a class="btn btn-primary" href="refer.html">Refer a young person</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Page not found</p>
+    <h1>Not lost.<br><span class="hl">Just the wrong page.</span></h1>
+    <span class="brush-line" aria-hidden="true"></span>
+    <p class="sub">The page you were looking for has moved or no longer exists.</p>
+    <div class="btn-row"><a class="btn btn-primary" href="/">Go to the home page</a><a class="btn btn-ghost" href="/refer.html">Refer a young person</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand"><img class="emblem" src="assets/img/emblem-sm.png" width="44" height="44" alt=""><img class="wordmark" src="assets/img/wordmark.png" alt="Urban Ronin CIC"></div>
+    <p class="sign">Strong bodies. Steady minds.</p>
+    <p>Urban Ronin CIC. Community interest company registered in England and Wales, company no. 16942528. Registered with the Information Commissioner's Office, no. C1918828.</p>
+    <p><a href="mailto:info@urbanronin.co.uk">info@urbanronin.co.uk</a> · Leicester and Leicestershire</p>
+    <div class="links"><a href="about.html#safeguarding">Safeguarding</a><a href="privacy.html">Privacy notice</a><a href="contact.html">Contact</a><a href="jobs.html">Jobs</a></div>
+  </div>
+</footer>
+<script>
+(function () {
+  var t = document.querySelector('.menu-toggle'), n = document.getElementById('nav');
+  function set(o) { n.classList.toggle('open', o); document.body.classList.toggle('menu-open', o); t.setAttribute('aria-expanded', o ? 'true' : 'false'); t.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
+  t.addEventListener('click', function () { var o = !n.classList.contains('open'); set(o); if (o) { var a = n.querySelector('a'); if (a) a.focus({ preventScroll: true }); } });
+  n.addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); t.focus(); } });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1100 && n.classList.contains('open')) set(false); });
+})();
+(function () {
+  var els = document.querySelectorAll('main section:not(.hero) .wrap > *, main .card');
+  if (!('IntersectionObserver' in window)) return;
+  els.forEach(function (el) {
+    el.classList.add('reveal');
+    if (el.classList.contains('card')) { var i = Array.prototype.indexOf.call(el.parentNode.children, el); if (i > 0) el.classList.add('d' + Math.min(i, 3)); }
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
