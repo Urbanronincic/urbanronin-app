@@ -11,15 +11,17 @@
   --green: #2E8707;
   --green-bright: #3DAA0A;
   --red: #B10204;
+  --navy: #1B2A4A;
+  --navy-bright: #3558A0;
   --ink: #141414;
   --muted: #5b5b5b;
 
   --accent: var(--green);
   --accent-bright: var(--green-bright);
-  --accent-2: var(--red);
+  --accent-2: var(--navy-bright);
   --accent-ink: #ffffff;
   --glow-1: rgba(46, 135, 7, .38);
-  --glow-2: rgba(177, 2, 4, .30);
+  --glow-2: rgba(52, 88, 160, .85);
 
   --font-brush: 'Permanent Marker', 'Bebas Neue', cursive;
   --font-display: 'Bebas Neue', sans-serif;
@@ -126,7 +128,7 @@ section.light { background: linear-gradient(180deg, #ffffff 0%, var(--paper) 100
 section.alt {
   background:
     radial-gradient(ellipse 50% 60% at 95% 0%, rgba(46,135,7,.08), transparent 60%),
-    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(177,2,4,.06), transparent 60%),
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(27,42,74,.10), transparent 60%),
     linear-gradient(180deg, var(--grey-light), var(--paper));
 }
 body.cali section.alt {
@@ -197,7 +199,7 @@ details[open] summary::after { transform: rotate(45deg); }
 
 /* Footer */
 .site-footer { background: linear-gradient(180deg, #0d0d0d, #000); color: rgba(255,255,255,.78); padding: 56px 0 48px; font-size: 15px; position: relative; }
-.site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--green), var(--red)); }
+.site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--green), var(--navy-bright)); }
 .site-footer a { color: var(--white); }
 .site-footer .foot-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .site-footer .foot-brand img.emblem { width: 52px; }
